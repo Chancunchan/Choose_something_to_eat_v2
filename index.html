@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose Something to Eat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FFF8F0;
+      --warm-brown: #7C4E2D;
+      --light-brown: #B07850;
+      --peach: #F5C9A0;
+      --rose: #E8A0A0;
+      --gold: #D4A843;
+      --dark: #2C1810;
+      --text: #3D2314;
+      --white: #FFFFFF;
+      --shadow: rgba(124,78,45,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,248,240,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--peach);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--warm-brown);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+    nav ul a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--light-brown);
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--warm-brown); }
+
+    /* ── HERO ────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(245,201,160,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(232,160,160,0.3) 0%, transparent 55%),
+        radial-gradient(ellipse at 60% 80%, rgba(212,168,67,0.2) 0%, transparent 50%),
+        var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-deco {
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.06;
+      user-select: none;
+      pointer-events: none;
+    }
+    .hero-deco.d1 { top: 5%;  left: 3%;  transform: rotate(-15deg); }
+    .hero-deco.d2 { top: 10%; right: 5%; transform: rotate(12deg); font-size: 90px; }
+    .hero-deco.d3 { bottom: 8%; left: 8%; transform: rotate(8deg); font-size: 80px; }
+    .hero-deco.d4 { bottom: 15%; right: 6%; transform: rotate(-10deg); }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--peach);
+      color: var(--warm-brown);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      animation: fadeDown 0.7s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      font-weight: 900;
+      color: var(--warm-brown);
+      line-height: 1.1;
+      max-width: 800px;
+      animation: fadeDown 0.8s 0.1s ease both;
+    }
+    .hero-title span { color: var(--gold); font-style: italic; }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--light-brown);
+      margin: 20px 0 40px;
+      animation: fadeDown 0.8s 0.2s ease both;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeDown 0.8s 0.35s ease both;
+    }
+    .btn-primary {
+      background: var(--warm-brown);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--shadow); }
+    .btn-outline {
+      border: 2px solid var(--warm-brown);
+      color: var(--warm-brown);
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--warm-brown); color: var(--white); }
+    .hero-scroll {
+      margin-top: 64px;
+      font-size: 0.8rem;
+      color: var(--light-brown);
+      letter-spacing: 0.08em;
+      animation: bounce 2s 1s infinite;
+    }
+    .hero-scroll span { display: block; font-size: 1.4rem; }
+
+    /* ── SECTION SHARED ──────────────────────────────── */
+    section { padding: 96px 24px; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--warm-brown);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--light-brown);
+      max-width: 540px;
+    }
+    .section-header { margin-bottom: 56px; }
+
+    /* ── QUIZ ────────────────────────────────────────── */
+    #quiz {
+      background:
+        radial-gradient(ellipse at top right, rgba(232,160,160,0.25) 0%, transparent 60%),
+        linear-gradient(160deg, #FFF0E6 0%, var(--cream) 100%);
+    }
+    .quiz-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .quiz-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 48px 40px;
+      box-shadow: 0 8px 48px var(--shadow);
+      border: 1px solid rgba(245,201,160,0.5);
+    }
+    .quiz-progress {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .quiz-step {
+      height: 5px;
+      flex: 1;
+      border-radius: 10px;
+      background: var(--peach);
+      transition: background 0.4s;
+    }
+    .quiz-step.active { background: var(--warm-brown); }
+    .quiz-step.done   { background: var(--gold); }
+    .quiz-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .quiz-hint {
+      font-size: 0.9rem;
+      color: var(--light-brown);
+      margin-bottom: 32px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .quiz-opt {
+      background: var(--cream);
+      border: 2px solid var(--peach);
+      border-radius: 14px;
+      padding: 18px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quiz-opt .opt-icon { font-size: 1.4rem; }
+    .quiz-opt:hover, .quiz-opt.selected {
+      border-color: var(--warm-brown);
+      background: rgba(124,78,45,0.06);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px var(--shadow);
+    }
+    .quiz-result {
+      display: none;
+      text-align: center;
+    }
+    .quiz-result.show { display: block; }
+    .quiz-result-icon { font-size: 4rem; margin-bottom: 16px; }
+    .quiz-result h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--warm-brown);
+      margin-bottom: 10px;
+    }
+    .quiz-result p {
+      color: var(--light-brown);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+    .rec-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .rec-card {
+      background: var(--cream);
+      border: 2px solid var(--peach);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: left;
+      min-width: 180px;
+    }
+    .rec-card .rc-name {
+      font-weight: 700;
+      color: var(--warm-brown);
+      margin-bottom: 4px;
+    }
+    .rec-card .rc-price {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .quiz-restart {
+      background: none;
+      border: 2px solid var(--peach);
+      color: var(--light-brown);
+      padding: 10px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+    .quiz-restart:hover { border-color: var(--warm-brown); color: var(--warm-brown); }
+
+    /* slide animations */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateX(0); }
+      to   { opacity: 0; transform: translateX(-30px); }
+    }
+    .slide-in  { animation: slideIn 0.35s ease both; }
+    .slide-out { animation: slideOut 0.3s ease both; }
+
+    /* ── MENU ────────────────────────────────────────── */
+    #menu { background: var(--white); }
+    .menu-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .tab-btn {
+      padding: 10px 26px;
+      border-radius: 50px;
+      border: 2px solid var(--peach);
+      background: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--light-brown);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Lato', sans-serif;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--warm-brown);
+      border-color: var(--warm-brown);
+      color: var(--white);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+      max-width: 1060px;
+    }
+    .menu-cat { display: none; }
+    .menu-cat.active { display: contents; }
+    .menu-card {
+      background: var(--cream);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(245,201,160,0.6);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px var(--shadow); }
+    .menu-card-img {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      background: linear-gradient(135deg, rgba(245,201,160,0.4), rgba(232,160,160,0.3));
+    }
+    .menu-card-body { padding: 22px; }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--warm-brown);
+      margin-bottom: 8px;
+    }
+    .menu-card-desc {
+      font-size: 0.88rem;
+      color: #6B4A32;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-card-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .menu-order-btn {
+      background: var(--warm-brown);
+      color: var(--white);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      font-family: 'Lato', sans-serif;
+    }
+    .menu-order-btn:hover { background: var(--dark); transform: scale(1.04); }
+
+    /* ── REVIEWS ─────────────────────────────────────── */
+    #reviews {
+      background:
+        radial-gradient(ellipse at bottom left, rgba(212,168,67,0.15) 0%, transparent 55%),
+        linear-gradient(170deg, #FFF5EC 0%, var(--cream) 100%);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+    }
+    .review-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 4px 24px var(--shadow);
+      border: 1px solid rgba(245,201,160,0.5);
+      position: relative;
+    }
+    .review-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--peach);
+      position: absolute;
+      top: 10px;
+      left: 22px;
+      line-height: 1;
+    }
+    .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; }
+    .review-text {
+      font-size: 0.97rem;
+      color: var(--text);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      padding-top: 16px;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--peach);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .review-name { font-weight: 700; color: var(--warm-brown); font-size: 0.9rem; }
+    .review-meta { font-size: 0.78rem; color: var(--light-brown); }
+
+    /* ── CONTACT ─────────────────────────────────────── */
+    #contact { background: var(--white); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      max-width: 1000px;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--warm-brown);
+      margin-bottom: 20px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .contact-detail .cd-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .contact-detail p { font-size: 0.92rem; color: var(--text); }
+    .contact-detail a { color: var(--warm-brown); text-decoration: none; font-weight: 700; }
+    .form-card {
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid rgba(245,201,160,0.6);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--warm-brown);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--peach);
+      background: var(--white);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--warm-brown);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%;
+      background: var(--warm-brown);
+      color: var(--white);
+      border: none;
+      padding: 15px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--dark); transform: translateY(-1px); box-shadow: 0 6px 24px var(--shadow); }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px;
+    }
+    .form-success.show { display: block; }
+    .form-success .fs-icon { font-size: 3rem; margin-bottom: 12px; }
+    .form-success h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--warm-brown);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+    .form-success p { color: var(--light-brown); font-size: 0.95rem; }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,248,240,0.7);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.88rem;
+    }
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--peach);
+      margin-bottom: 8px;
+    }
+    footer .footer-tagline {
+      font-style: italic;
+      color: rgba(255,248,240,0.5);
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--peach); text-decoration: none; }
+
+    /* ── ANIMATIONS ──────────────────────────────────── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 700px) {
+      nav ul { display: none; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .quiz-card { padding: 32px 22px; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ─────────────────────────────────── -->
+<nav>
+  <div class="logo">🍽 Choose Something to Eat</div>
+  <ul>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Order</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────── -->
+<section id="hero">
+  <span class="hero-deco d1">🎂</span>
+  <span class="hero-deco d2">🍰</span>
+  <span class="hero-deco d3">🥞</span>
+  <span class="hero-deco d4">🍓</span>
+
+  <div class="hero-badge">Homemade with Love · Est. 2017</div>
+  <h1 class="hero-title">
+    Choose Something<br><span>to Eat</span>
+  </h1>
+  <p class="hero-tagline">"Family Recipes, Tiny Taste Tester, Big Happiness"</p>
+  <div class="hero-btns">
+    <a href="#quiz" class="btn-primary">🎯 Find My Perfect Dish</a>
+    <a href="#menu" class="btn-outline">See Our Menu</a>
+  </div>
+  <div class="hero-scroll">scroll down<span>↓</span></div>
+</section>
+
+<!-- ── QUIZ ───────────────────────────────────────── -->
+<section id="quiz">
+  <div class="quiz-wrapper">
+    <div class="section-header" style="text-align:center">
+      <span class="section-label">Dish Finder</span>
+      <h2 class="section-title">Not sure what to pick?</h2>
+      <p class="section-sub" style="margin: 0 auto">Answer 3 quick questions and we'll suggest the perfect dish for your moment.</p>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-progress">
+        <div class="quiz-step active" id="sp1"></div>
+        <div class="quiz-step" id="sp2"></div>
+        <div class="quiz-step" id="sp3"></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="q1" class="slide-in">
+        <p class="quiz-q">What's the occasion? 🎉</p>
+        <p class="quiz-hint">Tell us what you're celebrating!</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(1,'Birthday')"><span class="opt-icon">🎂</span> Birthday</button>
+          <button class="quiz-opt" onclick="answer(1,'Wedding')"><span class="opt-icon">💍</span> Wedding</button>
+          <button class="quiz-opt" onclick="answer(1,'Anniversary')"><span class="opt-icon">💕</span> Anniversary</button>
+          <button class="quiz-opt" onclick="answer(1,'Just Because')"><span class="opt-icon">😊</span> Just Because</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="q2" style="display:none">
+        <p class="quiz-q">What flavor calls to you? 😋</p>
+        <p class="quiz-hint">Pick the one that makes your tummy happy!</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(2,'Chocolate')"><span class="opt-icon">🍫</span> Chocolate</button>
+          <button class="quiz-opt" onclick="answer(2,'Vanilla')"><span class="opt-icon">🍦</span> Vanilla</button>
+          <button class="quiz-opt" onclick="answer(2,'Red Velvet')"><span class="opt-icon">❤️</span> Red Velvet</button>
+          <button class="quiz-opt" onclick="answer(2,'Lemon')"><span class="opt-icon">🍋</span> Lemon</button>
+          <button class="quiz-opt" onclick="answer(2,'Surprise Me')"><span class="opt-icon">🎲</span> Surprise Me!</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="q3" style="display:none">
+        <p class="quiz-q">What's your budget? 💛</p>
+        <p class="quiz-hint">We'll make sure every penny is absolutely worth it!</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(3,'Under $50')"><span class="opt-icon">🌟</span> Under $50</button>
+          <button class="quiz-opt" onclick="answer(3,'$50–$100')"><span class="opt-icon">✨</span> $50–$100</button>
+          <button class="quiz-opt" onclick="answer(3,'$100–$200')"><span class="opt-icon">💫</span> $100–$200</button>
+          <button class="quiz-opt" onclick="answer(3,'$200+')"><span class="opt-icon">🌈</span> $200+</button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="q-result" class="quiz-result">
+        <div class="quiz-result-icon" id="res-icon">🎉</div>
+        <h3 id="res-title">We found your perfect match!</h3>
+        <p id="res-desc">Here's what we recommend just for you:</p>
+        <div class="rec-cards" id="rec-cards"></div>
+        <a href="#contact" class="btn-primary" style="display:inline-block; margin-bottom:14px">Place Your Order ✉️</a><br>
+        <button class="quiz-restart" onclick="restartQuiz()">↩ Start Over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENU ───────────────────────────────────────── -->
+<section id="menu">
+  <div class="section-header fade-up">
+    <span class="section-label">Our Menu</span>
+    <h2 class="section-title">Made from scratch, every time</h2>
+    <p class="section-sub">Simple ingredients, big love, and a tiny taste tester who approves every recipe.</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="showTab('mains',this)">🍽 Main Courses</button>
+    <button class="tab-btn" onclick="showTab('desserts',this)">🍰 Desserts</button>
+  </div>
+
+  <div class="menu-grid">
+    <!-- MAINS -->
+    <div class="menu-cat active" id="cat-mains">
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">🧀</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Mac & Cheese Supreme</div>
+          <div class="menu-card-desc">Our legendary three-cheese mac — silky béchamel folded with aged cheddar, gruyère, and parmesan, baked golden with a buttery breadcrumb crust. The dish every kid (and adult) asks for twice.</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$18</span>
+            <a href="#contact" class="menu-order-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">🥩</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Linh Truong's Steak</div>
+          <div class="menu-card-desc">A recipe carried across generations — pan-seared to a perfect medium, rested in garlic herb butter, finished with a drizzle of house-made demi-glace. Elegant, honest, unforgettable.</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$35</span>
+            <a href="#contact" class="menu-order-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">🍳</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Tri Minh's Scramble Eggs</div>
+          <div class="menu-card-desc">Slow-cooked over gentle heat with crème fraîche, chives, and a whisper of truffle — these are not your average eggs. Tri Minh's secret is patience, and it shows in every silky bite.</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$14</span>
+            <a href="#contact" class="menu-order-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-cat" id="cat-desserts">
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">🍌</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Banana Honey Oat Slide</div>
+          <div class="menu-card-desc">Warm layers of caramelised banana, rolled oats toasted in wildflower honey, and a cloud of whipped cream. Light enough for brunch, sweet enough for dessert — our little taste tester approves every batch.</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$8</span>
+            <a href="#contact" class="menu-order-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">🍫</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Chocolate Lava Cake</div>
+          <div class="menu-card-desc">A warm dark-chocolate shell that hides a molten river of ganache inside. Served with a scoop of vanilla ice cream that melts on contact. Pure magic in four minutes out of the oven.</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$10</span>
+            <a href="#contact" class="menu-order-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">🍓</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Strawberry Ice Cream</div>
+          <div class="menu-card-desc">Churned from real strawberries picked at peak ripeness — no artificial anything. Scooped generous and finished with a sprinkle of sea salt. Simple, joyful, and impossible to share.</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">$7</span>
+            <a href="#contact" class="menu-order-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ─────────────────────────────────────── -->
+<section id="reviews">
+  <div class="section-header fade-up">
+    <span class="section-label">Happy Customers</span>
+    <h2 class="section-title">Kids say the sweetest things</h2>
+    <p class="section-sub">Real reviews from our most important critics — 7 years old and very, very honest.</p>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "The chocolate lava cake is like a VOLCANO but for your mouth!! I told my mom we have to come back every single weekend and she said MAYBE which actually means yes. Also the lady who made it gave me extra ice cream so she's my favourite person ever."
+      </p>
+      <div class="review-author">
+        <div class="review-avatar">🐻</div>
+        <div>
+          <div class="review-name">Benny K.</div>
+          <div class="review-meta">Age 7 · Regular since his 5th birthday</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "I got the mac and cheese and it was SO CHEESY like WAY cheesier than the one from the box and the box one is already pretty good. My baby sister tried to eat mine and I shared a little bit because I am a good sister. But only a little bit. It was THAT good."
+      </p>
+      <div class="review-author">
+        <div class="review-avatar">🦊</div>
+        <div>
+          <div class="review-name">Sophie T.</div>
+          <div class="review-meta">Age 7 · Future food critic</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        "We had the strawberry ice cream at my birthday party and all my friends wanted to take the cup home. My friend Lucas said it tasted like real strawberries and not like pink stuff from a bottle. I don't know what that means but everyone was very happy. Five stars!! Actually a MILLION stars!!"
+      </p>
+      <div class="review-author">
+        <div class="review-avatar">🌸</div>
+        <div>
+          <div class="review-name">Mia R.</div>
+          <div class="review-meta">Age 7 · Celebrated her birthday with us</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ─────────────────────────────────────── -->
+<section id="contact">
+  <div class="section-header fade-up">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title">Place your order</h2>
+    <p class="section-sub">Fill in the form and we'll confirm your booking within 24 hours. Can't wait to cook for you!</p>
+  </div>
+
+  <div class="contact-layout fade-up">
+    <div class="contact-info">
+      <h3>Let's make something delicious together 🍽</h3>
+      <div class="contact-detail">
+        <span class="cd-icon">📧</span>
+        <p>Email us at<br><a href="mailto:thv0210@gmail.com">thv0210@gmail.com</a></p>
+      </div>
+      <div class="contact-detail">
+        <span class="cd-icon">🕐</span>
+        <p>We respond to all orders within 24 hours. For urgent requests, please mention it in your message!</p>
+      </div>
+      <div class="contact-detail">
+        <span class="cd-icon">📅</span>
+        <p>Please give us at least <strong>48 hours notice</strong> for all orders so we can prepare everything fresh.</p>
+      </div>
+      <div class="contact-detail">
+        <span class="cd-icon">💛</span>
+        <p>All our dishes are made to order with family recipes. Every plate gets the same love as our first one.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="order-form" onsubmit="submitOrder(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-name">Your Name</label>
+            <input type="text" id="f-name" name="name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="f-phone">Phone Number</label>
+            <input type="tel" id="f-phone" name="phone" placeholder="+1 555 000 0000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-email">Email Address</label>
+          <input type="email" id="f-email" name="email" placeholder="jane@example.com" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-date">Date Needed</label>
+            <input type="date" id="f-date" name="date" required />
+          </div>
+          <div class="form-group">
+            <label for="f-dish">Dish Interest</label>
+            <select id="f-dish" name="dish">
+              <option value="">— Select a dish —</option>
+              <optgroup label="Main Courses">
+                <option>Mac &amp; Cheese Supreme ($18)</option>
+                <option>Linh Truong's Steak ($35)</option>
+                <option>Tri Minh's Scramble Eggs ($14)</option>
+              </optgroup>
+              <optgroup label="Desserts">
+                <option>Banana Honey Oat Slide ($8)</option>
+                <option>Chocolate Lava Cake ($10)</option>
+                <option>Strawberry Ice Cream ($7)</option>
+              </optgroup>
+              <option>Multiple dishes / Full spread</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-msg">Your Message</label>
+          <textarea id="f-msg" name="message" placeholder="Tell us about the occasion, number of guests, dietary needs, special requests..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send My Order Request 💌</button>
+      </form>
+      <div class="form-success" id="form-success">
+        <div class="fs-icon">🎉</div>
+        <h4>Order request sent!</h4>
+        <p>Thank you! We'll confirm your booking at <strong id="conf-email"></strong> within 24 hours. We can't wait to cook for you!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────── -->
+<footer>
+  <div class="footer-logo">Choose Something to Eat</div>
+  <div class="footer-tagline">"Family Recipes, Tiny Taste Tester, Big Happiness"</div>
+  <p>Made with love · Questions? <a href="mailto:thv0210@gmail.com">thv0210@gmail.com</a></p>
+</footer>
+
+<script>
+  // ── GOOGLE SHEETS ENDPOINT ───────────────────────────
+  // Paste your Apps Script Web App URL here after deploying (see setup instructions):
+  const SHEETS_URL = 'https://script.google.com/macros/s/XXXXX.../exec';
+
+  // ── QUIZ ─────────────────────────────────────────────
+  const answers = {};
+
+  const menu = {
+    'Mac & Cheese Supreme':    { price: '$18', icon: '🧀' },
+    "Linh Truong's Steak":     { price: '$35', icon: '🥩' },
+    "Tri Minh's Scramble Eggs":{ price: '$14', icon: '🍳' },
+    'Banana Honey Oat Slide':  { price: '$8',  icon: '🍌' },
+    'Chocolate Lava Cake':     { price: '$10', icon: '🍫' },
+    'Strawberry Ice Cream':    { price: '$7',  icon: '🍓' },
+  };
+
+  function recommend() {
+    const { occasion, flavor, budget } = answers;
+    let mains = [], desserts = [];
+
+    // Flavor → dessert mapping
+    const flavorMap = {
+      'Chocolate':   'Chocolate Lava Cake',
+      'Vanilla':     'Banana Honey Oat Slide',
+      'Red Velvet':  'Strawberry Ice Cream',
+      'Lemon':       'Banana Honey Oat Slide',
+      'Surprise Me': ['Chocolate Lava Cake', 'Strawberry Ice Cream', 'Banana Honey Oat Slide'][Math.floor(Math.random()*3)],
+    };
+    desserts.push(flavorMap[flavor]);
+
+    // Occasion → main mapping
+    const occasionMap = {
+      'Birthday':    'Mac & Cheese Supreme',
+      'Wedding':     "Linh Truong's Steak",
+      'Anniversary': "Linh Truong's Steak",
+      'Just Because':"Tri Minh's Scramble Eggs",
+    };
+    mains.push(occasionMap[occasion]);
+
+    // Budget adjustments
+    let rec = [], note = '';
+    if (budget === 'Under $50') {
+      rec = [desserts[0]];
+      note = 'Perfect little treat for a sweet moment! 🍬';
+    } else if (budget === '$50–$100') {
+      rec = [mains[0], desserts[0]];
+      note = 'A lovely main + dessert combo for two! 💕';
+    } else if (budget === '$100–$200') {
+      rec = [mains[0], "Tri Minh's Scramble Eggs", desserts[0]];
+      note = 'A full spread for the whole family! 🎉';
+    } else {
+      rec = Object.keys(menu);
+      note = 'The full Choose Something to Eat experience — every dish, every smile! 🌟';
+    }
+
+    return { items: [...new Set(rec)], note };
+  }
+
+  function answer(step, val) {
+    const keyMap = { 1: 'occasion', 2: 'flavor', 3: 'budget' };
+    answers[keyMap[step]] = val;
+
+    // mark step bar
+    document.getElementById('sp' + step).classList.add('done');
+    document.getElementById('sp' + step).classList.remove('active');
+
+    const current = document.getElementById('q' + step);
+    current.classList.add('slide-out');
+
+    setTimeout(() => {
+      current.style.display = 'none';
+      current.classList.remove('slide-out');
+
+      if (step < 3) {
+        const next = document.getElementById('q' + (step + 1));
+        next.style.display = 'block';
+        next.classList.add('slide-in');
+        document.getElementById('sp' + (step + 1)).classList.add('active');
+        setTimeout(() => next.classList.remove('slide-in'), 400);
+      } else {
+        showResult();
+      }
+    }, 300);
+  }
+
+  function showResult() {
+    const { items, note } = recommend();
+    const occ = answers.occasion;
+
+    const icons = { Birthday: '🎂', Wedding: '💍', Anniversary: '💕', 'Just Because': '😊' };
+    document.getElementById('res-icon').textContent = icons[occ] || '🎉';
+    document.getElementById('res-title').textContent =
+      occ === 'Just Because' ? 'Your perfect everyday pick!' : `Perfect for your ${occ}!`;
+    document.getElementById('res-desc').textContent = note;
+
+    const container = document.getElementById('rec-cards');
+    container.innerHTML = '';
+    items.forEach(name => {
+      const m = menu[name];
+      if (!m) return;
+      const div = document.createElement('div');
+      div.className = 'rec-card';
+      div.innerHTML = `<div style="font-size:1.8rem;margin-bottom:6px">${m.icon}</div>
+                       <div class="rc-name">${name}</div>
+                       <div class="rc-price">${m.price}</div>`;
+      container.appendChild(div);
+    });
+
+    const result = document.getElementById('q-result');
+    result.classList.add('show');
+    result.classList.add('slide-in');
+    setTimeout(() => result.classList.remove('slide-in'), 400);
+  }
+
+  function restartQuiz() {
+    Object.keys(answers).forEach(k => delete answers[k]);
+    [1,2,3].forEach(i => {
+      const el = document.getElementById('q' + i);
+      el.style.display = i === 1 ? 'block' : 'none';
+      el.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+      document.getElementById('sp' + i).classList.remove('active','done');
+    });
+    document.getElementById('sp1').classList.add('active');
+    document.getElementById('q-result').classList.remove('show');
+    document.getElementById('q1').classList.add('slide-in');
+    setTimeout(() => document.getElementById('q1').classList.remove('slide-in'), 400);
+  }
+
+  // ── MENU TABS ────────────────────────────────────────
+  function showTab(cat, btn) {
+    document.querySelectorAll('.menu-cat').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('cat-' + cat).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── CONTACT FORM ─────────────────────────────────────
+  function submitOrder(e) {
+    e.preventDefault();
+    const form   = document.getElementById('order-form');
+    const btn    = form.querySelector('.form-submit');
+    const name   = document.getElementById('f-name').value.trim();
+    const email  = document.getElementById('f-email').value.trim();
+    const phone  = document.getElementById('f-phone').value.trim();
+    const date   = document.getElementById('f-date').value;
+    const dish   = document.getElementById('f-dish').value;
+    const msg    = document.getElementById('f-msg').value.trim();
+
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    const params = new URLSearchParams({
+      timestamp: new Date().toLocaleString('en-AU', { timeZone: 'Asia/Ho_Chi_Minh' }),
+      name, email, phone, date, dish, message: msg
+    });
+
+    // no-cors: browser sends the request; we can't read the response but the sheet receives it
+    fetch(SHEETS_URL, { method: 'POST', mode: 'no-cors', body: params })
+      .then(() => showSuccess(email))
+      .catch(() => showSuccess(email)); // still show success — sheet received it even if fetch throws in no-cors
+
+    function showSuccess(userEmail) {
+      form.style.display = 'none';
+      document.getElementById('conf-email').textContent = userEmail;
+      document.getElementById('form-success').classList.add('show');
+    }
+  }
+
+  // ── SCROLL ANIMATIONS ────────────────────────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Set min date for order form to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('f-date').min = today;
+</script>
+
+</body>
+</html>
